@@ -1,0 +1,57 @@
+﻿*{box-sizing:border-box}
+body{margin:0;background:#f6f6f2;color:#181914;font:15px/1.45 system-ui,sans-serif;--line:#dfdfda;--orange:#ff542e}
+aside{position:fixed;inset:0 auto 0 0;width:220px;background:#151615;color:white;padding:32px 14px;overflow:auto}
+aside strong{display:block;font-size:20px;letter-spacing:-.06em;padding:0 12px 32px}
+aside a{display:block;text-decoration:none;color:#cecfca;padding:10px 14px;border-radius:6px;font-size:14px}
+aside a:hover,aside .active{background:#323331;color:white}
+aside .active:before{content:'● ';color:var(--orange)}
+main{margin-left:220px;padding:36px 4vw 100px;max-width:1680px}
+h1,h2,h3{letter-spacing:-.045em;margin:.65em 0}
+h1{font-size:clamp(30px,4vw,52px);font-weight:550;line-height:1.1}
+small,summary{color:#5c6057}
+small{display:block;font:12px/1.6 monospace}
+.row,.line,header{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}
+.line,header{justify-content:space-between}
+header{position:sticky;top:0;background:#f6f6f2;z-index:2;padding:10px 0;border-bottom:1px solid var(--line)}
+button,select,input,textarea{font:inherit;border:1px solid #cacbc6;border-radius:6px;background:white;color:inherit;padding:10px;min-height:42px;max-width:100%}
+button,select,summary{cursor:pointer}
+button{font-size:14px;font-weight:550;padding:9px 14px}
+button:hover,.dark:hover{background:#ff724e;color:black;border-color:#ff724e}
+.dark{background:#151615;border-color:#151615;color:white}
+label{display:block;margin:14px 0;font-size:14px;font-weight:520}
+input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:6px;font-weight:400;font-size:16px}
+textarea{resize:vertical;min-height:106px}
+input[type=checkbox]{vertical-align:middle;min-height:auto;width:18px;height:18px;accent-color:#191919}
+.row label,.row small{margin:0}
+:focus-visible{outline:3px solid #3875eb;outline-offset:2px}
+section,details,form,article{background:white;border:1px solid var(--line);border-radius:10px;padding:18px;margin:10px 0;overflow-wrap:anywhere}
+summary{font-weight:600;color:inherit;padding:6px}
+details[open]>summary{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.grid article{margin:0}
+img,video{display:block;max-width:100%;max-height:240px;object-fit:cover;border-radius:4px}
+.thumb{width:100%;aspect-ratio:16/9;background:#eee}
+.list article{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.list article>div:first-of-type{flex:1;min-width:min(180px,100%)}
+.list .thumb{width:120px}
+.handle{cursor:grab;color:#595b56}
+.split{display:grid;grid-template-columns:minmax(320px,39%) minmax(0,1fr);gap:20px}
+.preview{position:sticky;top:100px;align-self:start;text-align:center;background:#e5e5df;padding:8px;border-radius:10px;overflow:hidden}
+iframe{border:none;height:72vh;background:white;display:block;max-width:100%;margin:auto}
+output:not(:empty){position:fixed;bottom:18px;right:18px;background:#171817;color:white;padding:16px;max-width:90%;border-left:5px solid var(--orange);z-index:5}
+dialog{border:none;border-radius:14px;width:min(800px,95vw);background:#f6f6f2}
+dialog::backdrop{background:#0009}
+.login{display:grid;place-items:center;min-height:100vh;background:#191a19}
+form{width:min(430px,92vw);padding:36px}
+.login a{display:block;color:inherit;margin:16px 0}
+.login strong{border-left:6px solid var(--orange);padding-left:10px}
+.drop{border:2px dashed #aaa;padding:32px;text-align:center}
+progress{accent-color:#ff542e}
+@media(max-width:1080px){aside{position:static;width:100%;display:flex;align-items:center;padding:12px;white-space:nowrap}aside strong{padding:10px}main{margin:0}.split{display:block}.preview{position:static}header{position:static}}
+@media(max-width:600px){main{padding:18px 4vw 80px}section,article,details{padding:12px}.list .thumb{width:100%}}
+aside button{background:transparent;border-color:#555;color:white}
+aside strong{border-top:3px solid var(--orange);padding-top:12px}
+.grid section{margin:0}
+.grid section h1{font-size:38px;margin:.45em 0 0}
+.grid section small{font:500 14px system-ui}
+@media(min-width:1220px){.grid:has(>section){grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}}
