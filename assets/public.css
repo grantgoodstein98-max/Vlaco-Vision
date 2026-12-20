@@ -118,3 +118,8 @@ footer small{color:#555}
 }
 @media(max-width:360px){body{--g:12px}.name i{display:none}}
 
+
+.name img[src$="/assets/vv-logo.webp"]{filter:brightness(0);width:145px;height:28px}
+@media(max-width:550px){.name img[src$="/assets/vv-logo.webp"]{width:112px}}
+.mark img:is([src$="vv-brand-brex.webp"],[src$="vv-brand-columbia.webp"],[src$="vv-brand-disney.webp"],[src$="vv-brand-kith.webp"],[src$="vv-brand-lululemon.webp"],[src$="vv-brand-nike.webp"]){filter:invert(1)}
+.mark img[src$="vv-brand-bfgoodrich.webp"]{filter:brightness(0) invert(1)}

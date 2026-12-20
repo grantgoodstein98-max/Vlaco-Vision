@@ -1,14 +1,4 @@
 ﻿const $=q=>document.querySelector(q)
-const path=location.pathname
-function track(event,target=path){
- if(document.body.dataset.track==='true'&&window===top)
- fetch('/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,path:target}),keepalive:true}).catch(()=>{})
-}
-track('page')
-if(path.startsWith('/work/'))track('project')
-if(document.referrer&&new URL(document.referrer).origin!==location.origin)track('referral','/'+new URL(document.referrer).hostname)
-document.addEventListener('click',ev=>{if(ev.target.closest('a[href="/contact"]'))track('contact')})
-document.addEventListener('play',ev=>{if(ev.target.controls)track('video')},true)
 document.addEventListener('error',e=>{
  const el=e.target
  if(el instanceof HTMLImageElement){
@@ -31,11 +21,12 @@ const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator
 if(motion&&matchMedia('(hover:hover)').matches)films.forEach(el=>{
  const video=el.querySelector('video')
  if(!video)return
- el.onmouseenter=()=>{
+ el.onfocus=el.onmouseenter=()=>{
+ if(video.hasAttribute("src"))return
  video.src=video.dataset.src
  video.play().then(()=>video.classList.add('active')).catch(()=>{})
  }
- el.onmouseleave=()=>{video.classList.remove('active');video.removeAttribute('src');video.load()}
+ el.onblur=el.onmouseleave=()=>{video.classList.remove('active');video.removeAttribute('src');video.load()}
 })
 const bg=$('[data-bg]')
 if(bg){
@@ -51,32 +42,15 @@ if(bg){
  dlg.append($('template').content.cloneNode(true))
  dlg.showModal()
  dlg.querySelector('video')?.play().catch(()=>{})
- if(dlg.querySelector('iframe'))track('video')
+ 
  }
  $('.close').onclick=()=>dlg.close()
  dlg.onclose=()=>{for(const n of dlg.querySelectorAll('video,iframe,.unavailable'))n.remove()}
 }
-const form=$('form')
-if(form)form.onsubmit=async ev=>{
- ev.preventDefault()
- const out=$('output'),button=$('form button')
- button.disabled=true
- out.textContent='Sending…'
- try{
- const r=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))})
- if(!r.ok){out.textContent=(await r.json()).error||'Review your answers and try again.';return}
- out.textContent='Thank you. Your inquiry has been received.'
- form.reset()
- track('submission')
- }catch{out.textContent='Connection interrupted. Please try again.'}
- finally{button.disabled=false}
-}
-
-
 const clock=document.querySelector('.local time')
 if(clock){
- const format=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Phoenix',hour:'2-digit',minute:'2-digit',second:'2-digit'})
- const tick=()=>clock.textContent=format.format(new Date())+' MST'
+ const format=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Los_Angeles',hour:'2-digit',minute:'2-digit',second:'2-digit'})
+ const tick=()=>clock.textContent=format.format(new Date())+' PT'
  tick();setInterval(tick,1000)
 }
 const strip=$('.brands')

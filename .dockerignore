@@ -1,8 +1,0 @@
-.env*
-private/
-.git/
-.qa/
-node_modules/
-test/
-*.sqlite*
-*.log
